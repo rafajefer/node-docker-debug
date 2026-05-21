@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node-debug-app
+    ports:
+      - "3000:3000"      # Porta da aplicação
+      - "9229:9229"      # Porta de debug do Node.js
+    volumes:
+      - .:/app            # Mount do código-fonte
+      - /app/node_modules # Volume para node_modules (evita sincronização)
+    environment:
+      - NODE_ENV=development
+    command: node --inspect=0.0.0.0:9229 app.js
+    restart: unless-stopped
